@@ -14,7 +14,7 @@ public class updateNaukri {
         WebElement lastUpdated = null;
         WebDriver driver = null;
         boolean profileUpdated = false;
-        int H=23;
+        int H=9;
         if (flag) {
             System.setProperty("webdriver.chrome.driver", "C:\\Users\\HP\\OneDrive\\Desktop\\mvn project\\chromedriver-win64\\chromedriver.exe");
             //C:\Users\HP\OneDrive\Desktop\mvn project\chromedriver-win64\chromedriver.exe
