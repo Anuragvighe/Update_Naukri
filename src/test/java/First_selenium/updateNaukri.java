@@ -3,7 +3,6 @@ package First_selenium;
 import org.openqa.selenium.*;
 import org.openqa.selenium.chrome.ChromeDriver;
 
-import java.security.KeyStore;
 import java.time.LocalTime;
 import java.util.List;
 import org.openqa.selenium.WebElement;
@@ -11,49 +10,59 @@ import org.testng.Assert;
 
 
 public class updateNaukri {
-    public void updateNaukri(String ID, String Pass, String msg, String chaR,String Profile,boolean flag) throws InterruptedException {
+    public void updateNaukri(String ID, String Pass, String msg, String chaR,boolean flag) throws InterruptedException {
         WebElement lastUpdated = null;
         WebDriver driver = null;
         boolean profileUpdated = false;
-        int H=10;
+        int H=23;
         if (flag) {
             System.setProperty("webdriver.chrome.driver", "C:\\Users\\HP\\OneDrive\\Desktop\\mvn project\\chromedriver-win64\\chromedriver.exe");
             //C:\Users\HP\OneDrive\Desktop\mvn project\chromedriver-win64\chromedriver.exe
             driver = new ChromeDriver();
-            driver.get("https://www.naukri.com/mnjuser/profile?id=&altresid");
+            driver.get("https://www.naukri.com/nlogin/login?URL=https://www.naukri.com/mnjuser/profile?id=&altresid=");
+            //driver.get("https://www.naukri.com/nlogin/login");
+
             driver.manage().window().maximize();
             Thread.sleep(3000);
             driver.findElement(By.id("usernameField")).sendKeys(ID);
             Thread.sleep(100);
             driver.findElement(By.id("passwordField")).sendKeys(Pass);
             Thread.sleep(1000);
-            driver.findElement(By.xpath("//*[contains(@type, 'submit') and text()='Login']")).click();
+            driver.findElement(By.xpath("//*[contains(@type, 'submit') and text()='Login']")).click();  ////Click on login button
             Thread.sleep(4000);
-            By completeBtn = By.xpath("//a[text()='Complete' and @href='/mnjuser/profile']");
-            By viewBtn = By.xpath("//a[text()='View' and @href='/mnjuser/profile']");
-            By check = By.xpath("//div[contains(@class,'chatBot-ic-cross')]");
+           /* By completeBtn = By.xpath("//a[text()='Complete' and @href='/mnjuser/profile']"); /// complete profile button. it comes when profile not 100% complete
+            //By viewBtn = By.xpath("//div[@data-section-id='profileHeader']//h1/following-sibling::div//span[@role='button' and contains(@aria-label,'Edit')]//img");
+            By viewBtn = By.xpath("//a[text()='View' and @href='/mnjuser/profile']"); //View Profile Button. it comes when profile is 100% complete
 
+
+
+            By check = By.xpath("//div[contains(@class,'chatBot-ic-cross')]"); // after login, right popup
             List<WebElement> elements = driver.findElements(check);
-
+            // if popup comes Click in that cross button
             if (!elements.isEmpty() && elements.get(0).isDisplayed()) {
                 elements.get(0).click();
             }
 
+
+            //  if complete profile button visible click on that  and continue with details page
             if (driver.findElements(completeBtn).size() > 0) {
                 driver.findElement(completeBtn).click();
             } else {
-                driver. findElement(viewBtn).click();
+                driver. findElement(viewBtn).click();  // click on view profile button and and continue with details page
             }
+
+*/
+
+            // details  Page
             Thread.sleep(2000);
-            if ("Fresher".equals(Profile)) {
-                driver.findElement(By.xpath("//div[contains(@class,'personal-details summary-container')]//*[contains(@class,'new-pencil')]")).click();
-            } else {
-                driver.findElement(By.xpath("//div[contains(@class, 'hdn')]//*[contains(@class, 'icon edit') and text()='editOneTheme']")).click();
-            }
+            driver.findElement(By.xpath("//div[contains(@class, 'hdn')]//*[contains(@class,'edit')]")).click();
+            //By Name=By.id("name");
+            //By Name=By.id("FIELD_INPUT_NAME");
+            By Name = By.xpath("//*[@id='name' or @id='FIELD_INPUT_NAME']");
             Thread.sleep(1000);
-            driver.findElement(By.id("name")).sendKeys(Keys.BACK_SPACE);
+            driver.findElement(Name).sendKeys(Keys.BACK_SPACE); //FIELD_INPUT_NAME
             Thread.sleep(1000);
-            driver.findElement(By.id("name")).sendKeys(chaR);
+            driver.findElement(Name).sendKeys(chaR);
             JavascriptExecutor js = (JavascriptExecutor) driver;
             js.executeScript("window.scrollTo(0, 500);");
             Thread.sleep(1000);
@@ -68,12 +77,9 @@ public class updateNaukri {
             }
 
             Thread.sleep(1000);
+            //driver.findElement(By.id("saveBasicDetailsBtn")).click();
+            driver.findElement(By.xpath("//*[text()='Save']")).click();
 
-            if ("Freshar".equals(Profile)) {
-                driver.findElement(By.id("submit-btn")).click();
-            } else {
-                driver.findElement(By.id("saveBasicDetailsBtn")).click();
-            }
             Thread.sleep(1000);
             System.out.println("-------------------------------------------------------------------------------------------");
 

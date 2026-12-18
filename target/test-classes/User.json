@@ -4,6 +4,7 @@
     "password": "Anurag@123",
     "username": "ANURAG",
     "LW": "e",
+    "ProfileType": "Experienced",
     "flag": true
   },
   {
@@ -11,6 +12,7 @@
     "password": "Anurag@123",
     "username": "ANURAG",
     "LW": "e",
+    "ProfileType": "Experienced",
     "flag": true
   },
   {
@@ -18,6 +20,7 @@
     "password": "Pass@1234",
     "username": "PRAJWAL",
     "LW": "e",
+    "ProfileType": "Experienced",
     "flag": true
   },
   {
@@ -25,6 +28,7 @@
     "password": "Anurag@123",
     "username": "ANURAG",
     "LW": "e",
+    "ProfileType": "Experienced",
     "flag": true
   },
   {
@@ -32,6 +36,7 @@
     "password": "Sapekshi@1234",
     "username": "SAPEKSHI",
     "LW": "o",
+    "ProfileType": "Experienced",
     "flag": true
   },
   {
@@ -39,6 +44,7 @@
     "password": "Pooja@8912",
     "username": "SUNNY",
     "LW": "e",
+    "ProfileType": "Experienced",
     "flag": true
   },
   {
@@ -46,6 +52,7 @@
     "password": "Sept@is1234",
     "username": "PALLAVI",
     "LW": "e",
+    "ProfileType": "Experienced",
     "flag": true
   },
   {
@@ -53,6 +60,7 @@
     "password": "Google@12345",
     "username": "CHANDAN",
     "LW": "y",
+    "ProfileType": "Experienced",
     "flag": true
   },
   {
@@ -60,6 +68,7 @@
     "password": "Manish@123",
     "username": "MANISH",
     "LW": "a",
+    "ProfileType": "Experienced",
     "flag": true
   },
   {
@@ -67,6 +76,7 @@
     "password": "Manish@123",
     "username": "MANISH",
     "LW": "a",
+    "ProfileType": "Experienced",
     "flag": true
   },
 
@@ -91,7 +101,21 @@
     "password": "1+NordCE5",
     "username": "DIPTISH",
     "LW": "e",
+    "ProfileType": "Experienced",
     "flag": true
-
+  },
+  {
+    "email": "kalbandeprajwal564@gmail.com",
+    "password": "Bsc2017@p",
+    "username": "PRAJWAL",
+    "LW": "e",
+    "flag": true
+  },
+  {
+    "email": "diptishghongade21@gmail.com",
+    "password": "1+NordCE5",
+    "username": "DIPTISH",
+    "LW": "e",
+    "flag": true
   }
 ]

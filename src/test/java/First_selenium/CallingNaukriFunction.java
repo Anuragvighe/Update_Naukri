@@ -3,7 +3,6 @@ package First_selenium;
 
 import org.testng.annotations.Test;
 
-import java.time.LocalTime;
 import java.util.Map;
 
 public class CallingNaukriFunction extends JsonDataProvider {
@@ -19,7 +18,6 @@ public class CallingNaukriFunction extends JsonDataProvider {
         String password = (String) user.get("password");
         String username = (String) user.get("username");
         String LW = (String) user.get("LW");
-        String profileType = (String) user.get("ProfileType");
         Boolean flag = (Boolean) user.get("flag");
 
         // 1. Update Naukri profile
@@ -28,7 +26,6 @@ public class CallingNaukriFunction extends JsonDataProvider {
                 password,
                 username,
                 LW,
-                profileType,
                 flag
         );
 
